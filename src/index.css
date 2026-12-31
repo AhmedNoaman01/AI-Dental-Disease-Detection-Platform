@@ -4,14 +4,81 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    @apply bg-white text-slate-900 antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background-color: #36ae9a;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #36ae9a;
+    outline-offset: 2px;
+  }
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-backgroundColor;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-backgroundColor to-[#2a8f7e] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(54,174,154,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgba(54,174,154,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-backgroundColor focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:text-base;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e58c3f] to-[#dd8036] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(221,128,54,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:from-hoverColor hover:to-hoverColor hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hoverColor focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:text-base;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:text-base;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-backgroundColor focus:bg-white focus:ring-4 focus:ring-backgroundColor/20;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft;
+  }
 }
 
 .dropzone-items li {
   line-break: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

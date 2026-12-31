@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { FiActivity, FiLock, FiUploadCloud } from "react-icons/fi";
 import PlanOption from "./PlanOption";
 import UploadArea from "./UploadArea";
 import toothLogo from "../assets/images/tooth-svgrepo-com.svg";
@@ -25,68 +26,72 @@ const Plan = ({
   selectedFile,
   onFileUpload,
   onFileError,
-  onSubmit,
-  isSubmitting,
   isDisabled,
-  submissionError,
 }) => {
-  const isSubmitDisabled = isSubmitting || isDisabled || !selectedService || !selectedFile;
+  const readyCount = [selectedService, selectedFile].filter(Boolean).length;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-      <div className="mb-6">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-teal-700">
-          Step 2 · Choose an analysis
-        </p>
-        <h2 className="text-xl font-semibold text-slate-900">Select one service</h2>
-        <p className="mt-1 text-sm text-slate-600">
+    <div className="space-y-6">
+      <section className="panel p-5 sm:p-7">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-lg text-backgroundColor">
+              <FiActivity aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-backgroundColor">
+                Step 2
+              </p>
+              <h2 className="text-xl font-semibold text-ink">Choose a service</h2>
+            </div>
+          </div>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+            {readyCount}/2 selected
+          </span>
+        </div>
+        <p className="mb-5 text-sm text-slate-600">
           The selected image will be sent to the public dental Space for processing.
         </p>
-      </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
-        {services.map((service) => (
-          <PlanOption
-            key={service.id}
-            {...service}
-            selected={selectedService === service.id}
-            onPlanSelect={onServiceChange}
-            disabled={isDisabled}
-          />
-        ))}
-      </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {services.map((service) => (
+            <PlanOption
+              key={service.id}
+              {...service}
+              selected={selectedService === service.id}
+              onPlanSelect={onServiceChange}
+              disabled={isDisabled}
+            />
+          ))}
+        </div>
+      </section>
 
-      <div className="mt-7">
-        <h3 className="mb-3 text-lg font-semibold text-slate-900">Upload one X-ray</h3>
+      <section className="panel p-5 sm:p-7">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-lg text-backgroundColor">
+            <FiUploadCloud aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-backgroundColor">
+              Step 3
+            </p>
+            <h2 className="text-xl font-semibold text-ink">Upload one X-ray</h2>
+          </div>
+        </div>
+
         <UploadArea
           onFileUpload={onFileUpload}
           onFileError={onFileError}
           selectedFile={selectedFile}
-          isSubmitting={isSubmitting || isDisabled}
+          isSubmitting={isDisabled}
         />
-      </div>
 
-      <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">
-        Only the image is sent to Hugging Face. Patient names, account details, and patient IDs stay in this browser.
-      </p>
-
-      {submissionError && (
-        <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
-          {submissionError}
+        <p className="mt-5 flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">
+          <FiLock className="mt-1 shrink-0 text-backgroundColor" aria-hidden="true" />
+          Only the image is sent to Hugging Face. Patient names, account details, and patient IDs stay in this browser.
         </p>
-      )}
-
-      <div className="mt-6 flex justify-end">
-        <button
-          type="button"
-          onClick={onSubmit}
-          disabled={isSubmitDisabled}
-          className="rounded-xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isSubmitting ? "Analyzing…" : "Run analysis"}
-        </button>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 

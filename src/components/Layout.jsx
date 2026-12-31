@@ -1,14 +1,17 @@
 /* eslint-disable react/prop-types */
-import Navbar from "./Navbar"
-import Footer from "./Footer"
-const Layout = ({ children }) => {
-    return (
-        <div className="flex flex-col min-h-screen justify-between">
-            <Navbar />
-                {children}
-            <Footer />
-        </div>
-    )
-}
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import ScrollToTop from "./ScrollToTop";
 
-export default Layout
+const Layout = ({ children }) => {
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <div className="flex-1">{children}</div>
+      <Footer />
+      <ScrollToTop />
+    </div>
+  );
+};
+
+export default Layout;
