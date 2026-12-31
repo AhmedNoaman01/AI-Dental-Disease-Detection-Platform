@@ -66,23 +66,19 @@ const Footer = () => {
             Contact Us
           </h3>
           <address className="flex flex-col gap-3 text-sm not-italic text-white/80">
-            <p className="flex items-start gap-2.5">
-              <FiMapPin className="mt-0.5 shrink-0 text-teal-300" aria-hidden="true" />
-              15 teba Street, campchesar, Alexandria, Egypt
-            </p>
             <a
-              href="mailto:projectdentex@gmail.com"
+              href="mailto:ahmednoaman2001@oulook.com"
               className="flex items-center gap-2.5 break-all transition-colors hover:text-hoverColor"
             >
               <FiMail className="shrink-0 text-teal-300" aria-hidden="true" />
-              projectdentex@gmail.com
+              ahmednoaman2001@oulook.com
             </a>
             <a
-              href="tel:+201271036197"
+              href="tel:+2012000000"
               className="flex items-center gap-2.5 transition-colors hover:text-hoverColor"
             >
               <FiPhone className="shrink-0 text-teal-300" aria-hidden="true" />
-              +201271036197
+              +2012000000
             </a>
           </address>
         </div>
