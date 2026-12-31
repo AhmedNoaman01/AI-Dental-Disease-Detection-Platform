@@ -31,7 +31,7 @@ async function predict(file, endpoint, dependencies) {
     throw new Error("The dental analysis API returned an invalid image URL");
   }
 
-  return [response.data[0].url, response.data[1]];
+  return [response.data[0].url, response.data[1], response.data[2]?.url];
 }
 
 export async function detectDiseases(file, dependencies = {}) {
@@ -44,10 +44,21 @@ export async function detectDiseases(file, dependencies = {}) {
 }
 
 export async function segmentTeeth(file, dependencies = {}) {
-  const [imageUrl, teethCount] = await predict(file, "/segmentation", dependencies);
-  if (!Number.isInteger(teethCount) || teethCount < 0) {
-    throw new Error("The dental analysis API returned an invalid teeth count");
+  if (!(file instanceof Blob)) {
+    throw new Error("An X-ray image is required");
   }
 
-  return { imageUrl, teethCount };
+  const connect = dependencies.connect ?? ((spaceId) => Client.connect(spaceId));
+  const handleFile = dependencies.handleFile ?? handle_file;
+  const client = await connect(SPACE_ID);
+  const { data } = await client.predict("/segmentation", {
+    image: handleFile(file),
+  });
+
+  const [analysis, teethCount, mask] = data ?? [];
+  if (!analysis?.url || !mask?.url || !Number.isInteger(teethCount)) {
+    throw new Error("The dental analysis API returned an invalid response");
+  }
+
+  return { imageUrl: analysis.url, teethCount, maskUrl: mask.url };
 }

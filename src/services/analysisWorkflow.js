@@ -95,12 +95,19 @@ export async function runAndPersistAnalysis(input, dependencies = {}) {
     throw new Error("The dental analysis API returned an invalid image URL");
   }
 
+  const resultImageUrl = input.service === "segmentation"
+    ? output.maskUrl
+    : output.imageUrl;
+  if (typeof resultImageUrl !== "string" || !resultImageUrl.trim()) {
+    throw new Error("The dental analysis API returned an invalid result image URL");
+  }
+
   const pendingAnalysis = {
     accountKey: input.accountKey,
     patientId: input.patientId,
     service: input.service,
     sourceImage: input.sourceImage,
-    imageUrl: output.imageUrl,
+    imageUrl: resultImageUrl,
     ...(input.service === "diseases"
       ? { report: output.report }
       : { teethCount: output.teethCount }),
